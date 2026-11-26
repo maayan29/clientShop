@@ -32,7 +32,12 @@ namespace clientShop.GUI
                 p.Material,
                 p.Price,
             }).ToList();
-            dgvAllProducts.Columns[0].
+            dgvAllProducts.Columns[0].HeaderText = "קוד מוצר";
+            dgvAllProducts.Columns[1].HeaderText = "שם מוצר ";
+            dgvAllProducts.Columns[2].HeaderText = "קטגוריה";
+            dgvAllProducts.Columns[3].HeaderText = "סוג חומר";
+            dgvAllProducts.Columns[4].HeaderText = "מחיר";
+            dgvAllProducts.Columns[0].Width = 50;
 
         }
 
