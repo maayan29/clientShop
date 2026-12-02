@@ -39,6 +39,7 @@
             this.dgvAllOrders.Name = "dgvAllOrders";
             this.dgvAllOrders.Size = new System.Drawing.Size(579, 344);
             this.dgvAllOrders.TabIndex = 0;
+            this.dgvAllOrders.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAllOrders_CellContentClick);
             // 
             // FrmAllOrders
             // 
@@ -48,6 +49,7 @@
             this.Controls.Add(this.dgvAllOrders);
             this.Name = "FrmAllOrders";
             this.Text = "fmrOrders";
+            this.Load += new System.EventHandler(this.FrmAllOrders_Load_1);
             ((System.ComponentModel.ISupportInitialize)(this.dgvAllOrders)).EndInit();
             this.ResumeLayout(false);
 

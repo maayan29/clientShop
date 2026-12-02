@@ -48,6 +48,7 @@
             this.Controls.Add(this.dgvAllShipping);
             this.Name = "FrmAllShipping";
             this.Text = "FrmAllShipping";
+            this.Load += new System.EventHandler(this.FrmAllShipping_Load_1);
             ((System.ComponentModel.ISupportInitialize)(this.dgvAllShipping)).EndInit();
             this.ResumeLayout(false);
 

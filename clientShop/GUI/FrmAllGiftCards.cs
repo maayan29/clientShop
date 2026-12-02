@@ -19,14 +19,26 @@ namespace clientShop.GUI
                 InitializeComponent();
                 con = new Connect();
             }
-
-            private async void FrmAllGiftCards_Load(object sender, EventArgs e)
+        List<GiftCards> lstGiftCards;
+        private async void FrmAllGiftCards_Load(object sender, EventArgs e)
             {
             }
 
         private async void FrmAllGiftCards_Load_1(object sender, EventArgs e)
         {
             dgvAllGiftCards.DataSource = await con.GetAllGiftCards();
+            dgvAllGiftCards.DataSource = lstGiftCards.Select(p => new
+            {
+                p.GiftCardId,
+                p.IsUsed,
+                p.ExpirationDate,
+                p.Amount,
+            }).ToList();
+            dgvAllGiftCards.Columns[0].HeaderText = "מספר הגיפקארד";
+            dgvAllGiftCards.Columns[1].HeaderText = "האם הוא משומש";
+            dgvAllGiftCards.Columns[2].HeaderText = "תאריך תפוגה";
+            dgvAllGiftCards.Columns[0].Width = 50;
+
 
         }
     }
