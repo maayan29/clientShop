@@ -40,15 +40,24 @@ namespace clientShop.GUI
             dgvAllProducts.Columns[0].Width = 50;
 
         }
-
-        private void label2_Click(object sender, EventArgs e)
+        public void Filter()
         {
-
-        }
-
-        private void label3_Click(object sender, EventArgs e)
-        {
+            dgvAllProducts.DataSource = lstproducts.Select(p => new
+            {
+                p.ProductId,
+                p.ProductName,
+                p.Category,
+                p.Material,
+                p.Price,
+            }).ToList();
+            dgvAllProducts.Columns[0].HeaderText = "קוד מוצר";
+            dgvAllProducts.Columns[1].HeaderText = "שם מוצר ";
+            dgvAllProducts.Columns[2].HeaderText = "קטגוריה";
+            dgvAllProducts.Columns[3].HeaderText = "סוג חומר";
+            dgvAllProducts.Columns[4].HeaderText = "מחיר";
+            dgvAllProducts.Columns[0].Width = 50;
 
         }
     }
+    
 }

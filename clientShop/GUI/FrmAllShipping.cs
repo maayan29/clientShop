@@ -12,18 +12,18 @@ using System.Windows.Forms;
 namespace clientShop.GUI
 {
 
-        public partial class FrmAllShipping : Form
-        {
-            Connect con;
+    public partial class FrmAllShipping : Form
+    {
+        Connect con;
         List<Shipping> lstShipping;
         public FrmAllShipping()
-            {
-                InitializeComponent();
-                con = new Connect();
-            }
+        {
+            InitializeComponent();
+            con = new Connect();
+        }
 
-            private async void FrmAllShipping_Load(object sender, EventArgs e)
-            {
+        private async void FrmAllShipping_Load(object sender, EventArgs e)
+        {
             dgvAllShipping.DataSource = await con.GetAllShipping();
             dgvAllShipping.DataSource = lstShipping.Select(p => new
             {
@@ -38,10 +38,23 @@ namespace clientShop.GUI
 
         }
 
-        private void FrmAllShipping_Load_1(object sender, EventArgs e)
+        public void Filter()
         {
+            dgvAllShipping.DataSource = lstShipping.Select(p => new
+            {
+                p.ShippingId,
+                p.ShippingDate,
+                p.StatusServer,
+            }).ToList();
+            dgvAllShipping.Columns[0].HeaderText = "מספר משלוח";
+            dgvAllShipping.Columns[1].HeaderText = "תאריך המשלוח";
+            dgvAllShipping.Columns[2].HeaderText = "מצב המשלוח";
+            dgvAllShipping.Columns[0].Width = 50;
 
         }
-    }
     
+
+
+
+    }
 }

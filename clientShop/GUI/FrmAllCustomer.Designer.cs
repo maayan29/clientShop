@@ -64,7 +64,7 @@
             // 
             // btnfilter
             // 
-            this.btnfilter.Location = new System.Drawing.Point(722, 61);
+            this.btnfilter.Location = new System.Drawing.Point(728, 67);
             this.btnfilter.Name = "btnfilter";
             this.btnfilter.Size = new System.Drawing.Size(197, 25);
             this.btnfilter.TabIndex = 3;
