@@ -22,7 +22,7 @@ namespace clientShop.GUI
             }
             //פעולה שבודקת האם כל הנתונים תקינים
             public bool Check()
-            {
+           { 
                 errorProvider1.Clear();
                 bool b = true;
                 if (txtId.Text == "")
@@ -36,17 +36,46 @@ namespace clientShop.GUI
                     b = false;
                     errorProvider1.SetError(txtId, " תעודת זהות שגויה");
                 }
-                return b;
-            }
-            private void btnAddCustomer_Click(object sender, EventArgs e)
+                //בדיקת שם פרטי
+                if(txtName.Text=="")
+                {
+                b = false;
+                errorProvider1.SetError(txtName, "לא הקשת שם פרטי");
+                }
+                else
+                if(validation.IsHebrew(txtName.Text) == false)
+              {
+                b = false;
+                errorProvider1.SetError(txtName, "שם פרטי שגוי");
+             }
+            //בדיקת שם משפחה
+            if (txtLastname.Text == "")
             {
-               
+                b = false;
+                errorProvider1.SetError(txtLastname, "לא הקשת שם משפחה");
+            }
+            else
+            if (validation.IsHebrew(txtLastname.Text) == false)
+            {
+                b = false;
+                errorProvider1.SetError(txtLastname, "שם משפחה שגוי");
+            }
+            //בדיקת מספר טלפון
+            if (txtPhone.Text == "")
+            {
+                b = false;
+                errorProvider1.SetError(txtPhone, "לא הקשת טלפון");
+            }
+            else
+            if (validation.IsCellPhone(txtPhone.Text) == false)
+            {
+                b = false;
+                errorProvider1.SetError(txtPhone, "מספר טלפון שגוי");
             }
 
-        private void FrmCustomer_Load(object sender, EventArgs e)
-        {
+            return b;
 
-        }
+           }
 
         private void btnAddCustomer_Click_1(object sender, EventArgs e)
         {
