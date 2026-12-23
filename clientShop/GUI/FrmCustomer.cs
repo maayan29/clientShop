@@ -15,10 +15,13 @@ namespace clientShop.GUI
         public partial class FrmCustomer : Form
         {
             Customers c;
+            Connect con;
+            List<Customers> lstCustomers;
             public FrmCustomer()
             {
                 InitializeComponent();
                 c = new Customers();
+              con = new Connect();
             }
             //פעולה שבודקת האם כל הנתונים תקינים
             public bool Check()
@@ -72,10 +75,45 @@ namespace clientShop.GUI
                 b = false;
                 errorProvider1.SetError(txtPhone, "מספר טלפון שגוי");
             }
-
+            //בדיקת מייל
+            if (txtEmail.Text == "")
+            {
+                b = false;
+                errorProvider1.SetError(txtEmail, "לא הקשת מייל");
+            }
+            else
+            if (validation.CheackMail(txtEmail.Text) == false)
+            {
+                b = false;
+                errorProvider1.SetError(txtEmail, "מייל שגוי");
+            }
+            //בדיקת כתובת
+            if (txtAddres.Text == "")
+            {
+                b = false;
+                errorProvider1.SetError(txtAddres, "לא הקשת כתובת");
+            }
+            else
+            if (!validation.IsHebrew(txtAddres.Text) == false || !validation.IsNumber(txtAddres.Text))
+            {
+                b = false;
+                errorProvider1.SetError(txtAddres, "כתובת שגויה");
+            }
+            //בדיקת עיר
+            if (txtCity.Text == "")
+            {
+                b = false;
+                errorProvider1.SetError(txtCity, "לא הקשת עיר");
+            }
+            else
+            if (validation.IsHebrew(txtCity.Text) == false)
+            {
+                b = false;
+                errorProvider1.SetError(txtCity, "עיר שגויה");
+            }
             return b;
 
-           }
+        }
 
         private void btnAddCustomer_Click_1(object sender, EventArgs e)
         {
@@ -90,10 +128,16 @@ namespace clientShop.GUI
                 //c.City = txtCity.Text;
                 //c.Status = true;
                 //c.CustomerNum = 0;
-                MessageBox.Show("הלקוח נוסף בהצלחה");
+                con.AddCustomer(c);
             }
         }
+        private async void FrmCustomer_Load(object sender, EventArgs e)
+        {
+            lstCustomers = await con.GetAllCustomer();
+            label5.Text = (lstCustomers.Max(x => x.CustomerNum) + 1).ToString();
+        }
+
     }
 
-    
+
 }

@@ -46,6 +46,7 @@
             this.txtAddres = new System.Windows.Forms.TextBox();
             this.btnAddCustomer = new System.Windows.Forms.Button();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
+            this.label9 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -56,9 +57,9 @@
             this.label1.Location = new System.Drawing.Point(136, 83);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(141, 31);
+            this.label1.Size = new System.Drawing.Size(239, 31);
             this.label1.TabIndex = 0;
-            this.label1.Text = "הוסף לקוח";
+            this.label1.Text = ":הוספת לקוח מספר";
             // 
             // label2
             // 
@@ -194,11 +195,21 @@
             // 
             this.errorProvider1.ContainerControl = this;
             // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Location = new System.Drawing.Point(91, 93);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(49, 20);
+            this.label9.TabIndex = 16;
+            this.label9.Text = "__ __";
+            // 
             // FrmCustomer
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(408, 428);
+            this.Controls.Add(this.label9);
             this.Controls.Add(this.btnAddCustomer);
             this.Controls.Add(this.txtAddres);
             this.Controls.Add(this.txtCity);
@@ -219,7 +230,6 @@
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "FrmCustomer";
             this.Text = "FrmCustomer";
-            //this.Load += new System.EventHandler(this.FrmCustomer_Load);
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -245,5 +255,6 @@
         private System.Windows.Forms.TextBox txtAddres;
         private System.Windows.Forms.Button btnAddCustomer;
         private System.Windows.Forms.ErrorProvider errorProvider1;
+        private System.Windows.Forms.Label label9;
     }
 }

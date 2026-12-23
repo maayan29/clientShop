@@ -40,6 +40,21 @@ namespace clientShop.Model
                 MessageBox.Show("error ");//מציג הודעת שגיאה קופצת למשתמש (MessageBox) המעידה שמשהו השתבש בקריאה.
             return lstCustomers;    
         }
+        //פעולות הוספה לכל המחלקות  
+        public async Task AddCustomer(Customers c) //הוספת לקוח
+        {
+            string s = JsonConvert.SerializeObject(c); //הפיכה של אוביקט למידע מסוג ג'יסון - טקסט
+            var content = new StringContent(s, Encoding.UTF8, "application/json");//אריזת כל המידע הנצרך כדי להעבירו לשרת
+            response = await Client.PostAsync("https://localhost:7180/api/Customers", content);
+            if (response.IsSuccessStatusCode)
+            {
+                MessageBox.Show("הלקוח נוסף בהצלחה");
+            }
+            else
+                MessageBox.Show("ההוספה נכשלה");
+
+        }
+
         public async Task<List<Shipping>> GetAllShipping()
         {
             response = await Client.GetAsync("https://localhost:7180/api/Shipping");
