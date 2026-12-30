@@ -67,6 +67,20 @@ namespace clientShop.Model
                 MessageBox.Show("error ");//מציג הודעת שגיאה קופצת למשתמש (MessageBox) המעידה שמשהו השתבש בקריאה.
             return lstShipping;
         }
+        //פעולות הוספה לכל המחלקות  
+        public async Task Addshipping(Shipping S) //הוספת לקוח
+        {
+            string s = JsonConvert.SerializeObject(S); //הפיכה של אוביקט למידע מסוג ג'יסון - טקסט
+            var content = new StringContent(s, Encoding.UTF8, "application/json");//אריזת כל המידע הנצרך כדי להעבירו לשרת
+            response = await Client.PostAsync("https://localhost:7180/api/shipping", content);
+            if (response.IsSuccessStatusCode)
+            {
+                MessageBox.Show("המשלוח נוסף בהצלחה");
+            }
+            else
+                MessageBox.Show("ההוספה נכשלה");
+
+        }
         public async Task<List<Orders>> GetAllOrders()
         {
             response = await Client.GetAsync("https://localhost:7180/api/Orders");
@@ -103,6 +117,21 @@ namespace clientShop.Model
                 MessageBox.Show("error ");//מציג הודעת שגיאה קופצת למשתמש (MessageBox) המעידה שמשהו השתבש בקריאה.
             return lstProducts;
         }
+            //פעולות הוספה לכל המחלקות  
+            public async Task Addproduct(Products p) //הוספת לקוח
+            {
+                string s = JsonConvert.SerializeObject(p); //הפיכה של אוביקט למידע מסוג ג'יסון - טקסט
+                var content = new StringContent(s, Encoding.UTF8, "application/json");//אריזת כל המידע הנצרך כדי להעבירו לשרת
+                response = await Client.PostAsync("https://localhost:7180/api/products", content);
+                if (response.IsSuccessStatusCode)
+                {
+                    MessageBox.Show("המוצר נוסף בהצלחה");
+                }
+                else
+                    MessageBox.Show("ההוספה נכשלה");
+
+            }
+        
         public async Task<List<OederDetail>> GetAllOederDetail()
         {
             response = await Client.GetAsync("https://localhost:7180/api/OederDetail");

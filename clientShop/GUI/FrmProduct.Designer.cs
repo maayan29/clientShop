@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
@@ -39,7 +40,18 @@
             this.label9 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
-            this.button1 = new System.Windows.Forms.Button();
+            this.btnAddproduct = new System.Windows.Forms.Button();
+            this.txtStartDate = new System.Windows.Forms.TextBox();
+            this.txtDiscount = new System.Windows.Forms.TextBox();
+            this.txtImage = new System.Windows.Forms.TextBox();
+            this.txtStock = new System.Windows.Forms.TextBox();
+            this.txtprice = new System.Windows.Forms.TextBox();
+            this.txtDescription = new System.Windows.Forms.TextBox();
+            this.txtmatiral = new System.Windows.Forms.TextBox();
+            this.txtcategory = new System.Windows.Forms.TextBox();
+            this.txtnameproduct = new System.Windows.Forms.TextBox();
+            this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.SuspendLayout();
             // 
             // label1
@@ -48,19 +60,19 @@
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(177)));
             this.label1.Location = new System.Drawing.Point(280, 41);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(141, 31);
+            this.label1.Size = new System.Drawing.Size(222, 31);
             this.label1.TabIndex = 0;
-            this.label1.Text = "הוסף מוצר";
+            this.label1.Text = "הוסף מוצר מספר ";
             // 
             // label2
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(177)));
-            this.label2.Location = new System.Drawing.Point(561, 132);
+            this.label2.Location = new System.Drawing.Point(246, 47);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(82, 25);
+            this.label2.Size = new System.Drawing.Size(39, 25);
             this.label2.TabIndex = 1;
-            this.label2.Text = "קוד מוצר";
+            this.label2.Text = "_ _";
             // 
             // label3
             // 
@@ -152,21 +164,98 @@
             this.label11.TabIndex = 10;
             this.label11.Text = "תאריך התחלת מחיר";
             // 
-            // button1
+            // btnAddproduct
             // 
-            this.button1.Location = new System.Drawing.Point(356, 407);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(75, 23);
-            this.button1.TabIndex = 11;
-            this.button1.Text = "button1";
-            this.button1.UseVisualStyleBackColor = true;
+            this.btnAddproduct.Location = new System.Drawing.Point(251, 407);
+            this.btnAddproduct.Name = "btnAddproduct";
+            this.btnAddproduct.Size = new System.Drawing.Size(180, 23);
+            this.btnAddproduct.TabIndex = 11;
+            this.btnAddproduct.Text = "הוסף לקוח למאגר";
+            this.btnAddproduct.UseVisualStyleBackColor = true;
+            this.btnAddproduct.Click += new System.EventHandler(this.btnAddproduct_Click);
+            // 
+            // txtStartDate
+            // 
+            this.txtStartDate.Location = new System.Drawing.Point(375, 361);
+            this.txtStartDate.Name = "txtStartDate";
+            this.txtStartDate.Size = new System.Drawing.Size(100, 20);
+            this.txtStartDate.TabIndex = 17;
+            // 
+            // txtDiscount
+            // 
+            this.txtDiscount.Location = new System.Drawing.Point(458, 338);
+            this.txtDiscount.Name = "txtDiscount";
+            this.txtDiscount.Size = new System.Drawing.Size(100, 20);
+            this.txtDiscount.TabIndex = 18;
+            // 
+            // txtImage
+            // 
+            this.txtImage.Location = new System.Drawing.Point(457, 312);
+            this.txtImage.Name = "txtImage";
+            this.txtImage.Size = new System.Drawing.Size(100, 20);
+            this.txtImage.TabIndex = 19;
+            // 
+            // txtStock
+            // 
+            this.txtStock.Location = new System.Drawing.Point(458, 287);
+            this.txtStock.Name = "txtStock";
+            this.txtStock.Size = new System.Drawing.Size(100, 20);
+            this.txtStock.TabIndex = 20;
+            // 
+            // txtprice
+            // 
+            this.txtprice.Location = new System.Drawing.Point(457, 260);
+            this.txtprice.Name = "txtprice";
+            this.txtprice.Size = new System.Drawing.Size(100, 20);
+            this.txtprice.TabIndex = 21;
+            // 
+            // txtDescription
+            // 
+            this.txtDescription.Location = new System.Drawing.Point(457, 237);
+            this.txtDescription.Name = "txtDescription";
+            this.txtDescription.Size = new System.Drawing.Size(100, 20);
+            this.txtDescription.TabIndex = 22;
+            // 
+            // txtmatiral
+            // 
+            this.txtmatiral.Location = new System.Drawing.Point(458, 212);
+            this.txtmatiral.Name = "txtmatiral";
+            this.txtmatiral.Size = new System.Drawing.Size(100, 20);
+            this.txtmatiral.TabIndex = 23;
+            // 
+            // txtcategory
+            // 
+            this.txtcategory.Location = new System.Drawing.Point(458, 187);
+            this.txtcategory.Name = "txtcategory";
+            this.txtcategory.Size = new System.Drawing.Size(100, 20);
+            this.txtcategory.TabIndex = 24;
+            // 
+            // txtnameproduct
+            // 
+            this.txtnameproduct.Location = new System.Drawing.Point(458, 158);
+            this.txtnameproduct.Name = "txtnameproduct";
+            this.txtnameproduct.Size = new System.Drawing.Size(100, 20);
+            this.txtnameproduct.TabIndex = 25;
+            // 
+            // errorProvider1
+            // 
+            this.errorProvider1.ContainerControl = this;
             // 
             // FrmProduct
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(722, 445);
-            this.Controls.Add(this.button1);
+            this.ClientSize = new System.Drawing.Size(697, 445);
+            this.Controls.Add(this.txtnameproduct);
+            this.Controls.Add(this.txtcategory);
+            this.Controls.Add(this.txtmatiral);
+            this.Controls.Add(this.txtDescription);
+            this.Controls.Add(this.txtprice);
+            this.Controls.Add(this.txtStock);
+            this.Controls.Add(this.txtImage);
+            this.Controls.Add(this.txtDiscount);
+            this.Controls.Add(this.txtStartDate);
+            this.Controls.Add(this.btnAddproduct);
             this.Controls.Add(this.label11);
             this.Controls.Add(this.label10);
             this.Controls.Add(this.label9);
@@ -181,6 +270,8 @@
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(177)));
             this.Name = "FrmProduct";
             this.Text = "FrmProduct";
+            this.Load += new System.EventHandler(this.FrmProduct_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -199,6 +290,16 @@
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btnAddproduct;
+        private System.Windows.Forms.TextBox txtStartDate;
+        private System.Windows.Forms.TextBox txtDiscount;
+        private System.Windows.Forms.TextBox txtImage;
+        private System.Windows.Forms.TextBox txtStock;
+        private System.Windows.Forms.TextBox txtprice;
+        private System.Windows.Forms.TextBox txtDescription;
+        private System.Windows.Forms.TextBox txtmatiral;
+        private System.Windows.Forms.TextBox txtcategory;
+        private System.Windows.Forms.TextBox txtnameproduct;
+        private System.Windows.Forms.ErrorProvider errorProvider1;
     }
 }

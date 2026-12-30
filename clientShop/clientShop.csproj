@@ -55,6 +55,12 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmShipping.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmShipping.Designer.cs">
+      <DependentUpon>FrmShipping.cs</DependentUpon>
+    </Compile>
     <Compile Include="GUI\fmrAllOederDetail.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -97,6 +103,12 @@
     <Compile Include="GUI\FrmCustomer.Designer.cs">
       <DependentUpon>FrmCustomer.cs</DependentUpon>
     </Compile>
+    <Compile Include="GUI\FrmGiftCards.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\FrmGiftCards.Designer.cs">
+      <DependentUpon>FrmGiftCards.cs</DependentUpon>
+    </Compile>
     <Compile Include="GUI\FrmProduct.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -115,6 +127,9 @@
     <Compile Include="Validation.cs" />
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmShipping.resx">
+      <DependentUpon>FrmShipping.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="GUI\fmrAllOederDetail.resx">
       <DependentUpon>fmrAllOederDetail.cs</DependentUpon>
@@ -136,6 +151,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="GUI\FrmCustomer.resx">
       <DependentUpon>FrmCustomer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\FrmGiftCards.resx">
+      <DependentUpon>FrmGiftCards.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="GUI\FrmProduct.resx">
       <DependentUpon>FrmProduct.cs</DependentUpon>

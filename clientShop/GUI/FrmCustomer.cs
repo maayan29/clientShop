@@ -121,22 +121,27 @@ namespace clientShop.GUI
             {
                 c.CustomerId = txtId.Text;
                 c.Firstname = txtName.Text;
-                //c.Lastname = txtLastName.Text;
-                //c.Phone = txtPhone.Text;
-                //c.Email = txtEmail.Text;
-                //c.Address = txtAddress.Text;
-                //c.City = txtCity.Text;
-                //c.Status = true;
+                c.Lastname = txtLastname.Text;
+                c.Phone = txtPhone.Text;
+                c.Email = txtEmail.Text;
+                c.Address = txtAddres.Text;
+                c.City = txtCity.Text;
+                c.Status = true;
                 //c.CustomerNum = 0;
+                MessageBox.Show("הלקוח נוסף בהצלחה");
                 con.AddCustomer(c);
             }
         }
         private async void FrmCustomer_Load(object sender, EventArgs e)
         {
-            lstCustomers = await con.GetAllCustomer();
-            label5.Text = (lstCustomers.Max(x => x.CustomerNum) + 1).ToString();
+            
         }
 
+        private async void FrmCustomer_Load_1(object sender, EventArgs e)
+        {
+lstCustomers = await con.GetAllCustomer();
+            label9.Text = (lstCustomers.Max(x => x.CustomerNum) + 1).ToString();
+        }
     }
 
 
